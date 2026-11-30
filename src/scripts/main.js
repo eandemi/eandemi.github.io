@@ -18,8 +18,10 @@ document.querySelectorAll(".site-nav").forEach((nav) => {
   });
 });
 
-// Play looping demo videos only while they're on screen. With reduced motion,
-// leave them on their poster frame and offer controls instead.
+// Play looping demo videos only once they're actually on screen (at least
+// half visible), and pause them when they scroll away. Start downloading a
+// little earlier so playback is ready when the video comes into view. With
+// reduced motion, leave them on their poster frame and offer controls instead.
 const demoVideos = document.querySelectorAll("video[data-autoplay]");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -29,18 +31,38 @@ if (demoVideos.length) {
       video.controls = true;
     });
   } else {
-    const videoObserver = new IntersectionObserver(
+    const preloadObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach(({ target, isIntersecting }) => {
-          // If the browser blocks autoplay (e.g. Low Power Mode), show controls
-          // so the video can still be started by hand.
-          if (isIntersecting) target.play().catch(() => { target.controls = true; });
-          else target.pause();
+          if (!isIntersecting) return;
+          target.preload = "auto";
+          preloadObserver.unobserve(target);
         });
       },
-      { rootMargin: "200px 0px" },
+      { rootMargin: "400px 0px" },
     );
-    demoVideos.forEach((video) => videoObserver.observe(video));
+
+    const playObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (isIntersecting) {
+            // If the browser blocks autoplay (e.g. Low Power Mode), show
+            // controls so the video can still be started by hand.
+            target.play().catch(() => {
+              target.controls = true;
+            });
+          } else {
+            target.pause();
+          }
+        });
+      },
+      { threshold: 0.5 },
+    );
+
+    demoVideos.forEach((video) => {
+      preloadObserver.observe(video);
+      playObserver.observe(video);
+    });
   }
 }
 
