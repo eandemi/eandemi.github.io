@@ -1262,6 +1262,17 @@
     scroll-snap-align: start;
   }
 
+  /* Images in a strip keep their real width (and so their aspect ratio)
+     instead of being squeezed to the column; the strip scrolls instead. */
+  .scroller__viewport img {
+    max-width: none;
+  }
+
+  /* Tap-to-enlarge wraps strip images in a button; let it size to the image. */
+  .scroller__viewport > .zoom-btn {
+    width: auto;
+  }
+
   .scroller__viewport::-webkit-scrollbar {
     display: none;
   }
