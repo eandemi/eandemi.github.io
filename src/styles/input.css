@@ -536,8 +536,9 @@
 
   @media (min-width: 1024px) {
     .project-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 40px 84px;
+      /* Figma Home: two 659px cards, 60px apart, left-aligned. */
+      grid-template-columns: repeat(2, minmax(0, 659px));
+      gap: 40px 60px;
     }
   }
 
@@ -599,14 +600,38 @@
   }
 
   @media (min-width: 1280px) {
+    .project-card,
     .project-card__body {
-      min-height: 187px;
-      padding: 28px 40px;
+      border-radius: 0 0 28.78px 28.78px;
+    }
+
+    .project-card {
+      border-radius: 28.78px;
+    }
+
+    .project-card__media {
+      border-radius: 28.78px 28.78px 0 0;
+    }
+
+    .project-card__body {
+      min-height: 168px;
+      padding: 16px 32px;
+    }
+
+    /* Figma Home cards: 28px title (H4) over a 24px client line (Body). */
+    .project-card__body h3 {
+      font-size: var(--fs-h4);
+      line-height: var(--lh-h4);
+    }
+
+    .project-card__body p {
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
     }
 
     .project-card__arrow {
-      width: 76px;
-      height: 76px;
+      width: 68px;
+      height: 68px;
     }
   }
 
@@ -784,8 +809,8 @@
 
   @media (min-width: 1280px) {
     .case-layout {
-      grid-template-columns: minmax(260px, 348px) minmax(0, 1196px);
-      justify-content: space-between;
+      grid-template-columns: minmax(260px, 317px) minmax(0, 1196px);
+      justify-content: start;
       gap: 64px;
     }
   }
